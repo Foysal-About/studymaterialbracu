@@ -85,74 +85,86 @@ print(digit_sum(345))   # 12
 
 ---
 
-## Part B — Tuple
+## Part B — Tuple (slide অনুযায়ী)
 
 **B1.** Output কী?
 ```python
-t = (1, 2, 3, 4, 5)
-print(t[1:4], t[-2], len(t))
+t = (1, 2, 3, 4, 5, 6)
+print(t[1:4], t[-2], t[-3:], len(t))
 ```
 
-**B2.** Error কেন হবে?
+**B2.** Error কেন হবে? কোন error?
 ```python
 t = (1, 2, 3)
 t[1] = 10
 ```
 
-**B3.** Output কী?
-```python
-a, b = 5, 9
-a, b = b, a
-print(a, b)
-```
+**B3.** `del t[0]` আর `del t` — কোনটা চলবে, কোনটা error দেবে?
 
 **B4.** `type((7))` আর `type((7,))` কী?
 
 **B5.** Output কী?
 ```python
-t = (3, 1, 3, 2, 3)
-print(t.count(3), t.index(2))
+a = (1, 2)
+b = a + (3,)
+c = a * 2
+print(b, c, len(c))
+print(id(a) == id(b))
 ```
 
-**B6.** একটা function লেখো যা list নিয়ে (sum, average) tuple ফেরত দেবে।
+**B6.** Output কী?
+```python
+t = ('C++', 'Java', 'Python')
+print(max(t), min(t))
+print(tuple("Hi 5"))
+```
 
 **B7.** Output কী?
 ```python
-first, *rest = (10, 20, 30)
-print(first, rest)
+t = (10, 20, 30, 40, 50)
+print(20 in t, 99 in t)
+for x in t[-2:]:
+    print(x, end=" ")
 ```
 
-**B8.** Tuple এর element কীভাবে বদলাবে (workaround)?
+**B8.** `mixed = ('apple', 75, 4.89, 'Abdullah', 'Dhaka')` — "apple" কে "orange" বানাও (tuple immutable হওয়া সত্ত্বেও)।
+
+**B9.** উপরের `mixed` থেকে সংখ্যা দুটোর যোগফল বের করো। `sum(mixed)` দিলে কী হবে?
+
+**B10.** Tuple কেন ব্যবহার করা হয়? ২টা কারণ লেখো।
 
 <details><summary>Answers</summary>
 
-**B1.** `(2, 3, 4) 4 5`
+**B1.** `(2, 3, 4) 5 (4, 5, 6) 6`
 
 **B2.** Tuple immutable → `TypeError: 'tuple' object does not support item assignment`
 
-**B3.** `9 5`
+**B3.** `del t` চলবে (পুরো tuple মোছা যায়)। `del t[0]` → `TypeError: 'tuple' object doesn't support item deletion`।
 
 **B4.** `<class 'int'>` এবং `<class 'tuple'>`
 
-**B5.** `3 3`
+**B5.** `(1, 2, 3) (1, 2, 1, 2) 4` তারপর `False` (`+` নতুন tuple বানায়, তাই id আলাদা)
 
-**B6.**
+**B6.** `Python C++` তারপর `('H', 'i', ' ', '5')`
+
+**B7.** `True False` তারপর `40 50 `
+
+**B8.**
 ```python
-def stats(nums):
-    total = sum(nums)
-    return total, total / len(nums)
-s, avg = stats([2, 4, 6])
-print(s, avg)    # 12 4.0
+temp = list(mixed)
+temp[0] = 'orange'
+mixed = tuple(temp)
+print(mixed)    # ('orange', 75, 4.89, 'Abdullah', 'Dhaka')
 ```
 
-**B7.** `10 [20, 30]`
+**B9.** `mixed[1] + mixed[2]` = `79.89`। `sum(mixed)` → `TypeError` (string যোগ করা যায় না)।
 
-**B8.** `list(t)` → বদলাও → `tuple(lst)`।
+**B10.** (১) যে data বদলানোর দরকার নেই তা রাখতে (employee id, coordinates) এবং accidental change থেকে বাঁচতে। (২) List এর চেয়ে বানানো দ্রুত ও memory কম লাগে।
 </details>
 
 ---
 
-## Part C — Dictionary
+## Part C — Dictionary (slide অনুযায়ী)
 
 **C1.** Output কী?
 ```python
@@ -166,11 +178,11 @@ print(len(d))
 **C2.** Output কী?
 ```python
 d = {"x": 5}
+print(d.get("x"))
 print(d.get("y"))
-print(d.get("y", 0))
 ```
 
-**C3.** কোন line এ error হবে?
+**C3.** কোন line এ error হবে, কোন error?
 ```python
 d = {"x": 5}
 print(d["x"])
@@ -185,62 +197,94 @@ for k, v in d.items():
         print(k, v)
 ```
 
-**C5.** একটা string এ প্রতিটা অক্ষর কয়বার আছে — dictionary দিয়ে বের করো ("hello")।
-
-**C6.** Marks dictionary থেকে সর্বোচ্চ marks পাওয়া ছাত্রের নাম বের করো:
-`marks = {"Rahim": 70, "Karim": 90, "Dina": 80}`
-
-**C7.** Output কী?
+**C5.** Output কী?
 ```python
-s = {1: {"name": "A", "age": 20}, 2: {"name": "B", "age": 25}}
-total = 0
-for k in s:
-    total += s[k]["age"]
-print(total)
-```
-
-**C8.** Output কী?
-```python
-d = {"a": 1, "a": 2}
+d = {"brand": "Ford", "year": 1964, "brand": "Toyota"}
 print(d)
 ```
 
-**C9.** `{n: n*n for n in range(1, 4)}` এর মান?
+**C6.** কোনটা error দেবে এবং কেন?
+```python
+d1 = {("a", "b"): 1}
+d2 = {["a", "b"]: 1}
+```
+
+**C7.** Output কী?
+```python
+car = {"brand": "Ford", "year": 1964}
+car2 = car.copy()
+car["year"] = 2020
+print(car)
+print(car2)
+```
+
+**C8.** `fromkeys` এর output কী?
+```python
+keys = ('name', 'age')
+print(dict.fromkeys(keys))
+print(dict.fromkeys(keys, 0))
+```
+
+**C9.** Output কী?
+```python
+d = {"a": 1, "b": 2, "c": 3}
+x = d.pop("b")
+print(x, d)
+d.clear()
+print(d)
+```
+
+**C10.** `clear()` আর `del d` এর পার্থক্য কী? `del d` এর পর `print(d)` দিলে কী হবে?
+
+**C11.** `student = {"name": "Adam", "courses": ["CSC101", "CSC200"]}` — সব course loop দিয়ে print করো।
+
+**C12.** User এর কাছ থেকে বারবার key ও value নিয়ে `student` dictionary বানাও। "no" দিলে থামবে এবং dictionary print করবে।
 
 <details><summary>Answers</summary>
 
 **C1.** `{'a': 10, 'b': 2, 'c': 3}` তারপর `3`
 
-**C2.** `None` তারপর `0`
+**C2.** `5` তারপর `None`
 
 **C3.** দ্বিতীয় print — `KeyError: 'y'` (প্রথমটা `5` print হবে)
 
 **C4.** `a 1` এবং `c 3` (আলাদা লাইনে)
 
-**C5.**
+**C5.** `{'brand': 'Toyota', 'year': 1964}` (duplicate key এ শেষেরটা থাকে)
+
+**C6.** `d2` — list key হতে পারে না → `TypeError: unhashable type: 'list'`। Tuple key চলে।
+
+**C7.** `{'brand': 'Ford', 'year': 2020}` তারপর `{'brand': 'Ford', 'year': 1964}`
+
+**C8.** `{'name': None, 'age': None}` তারপর `{'name': 0, 'age': 0}`
+
+**C9.** `2 {'a': 1, 'c': 3}` তারপর `{}`
+
+**C10.** `clear()` সব key-value মোছে, কিন্তু খালি dictionary `{}` থাকে। `del d` পুরো dictionary টাই মুছে ফেলে, তাই পরে `print(d)` → `NameError: name 'd' is not defined`।
+
+**C11.**
 ```python
-count = {}
-for ch in "hello":
-    count[ch] = count.get(ch, 0) + 1
-print(count)   # {'h': 1, 'e': 1, 'l': 2, 'o': 1}
+for c in student["courses"]:
+    print(c)
 ```
 
-**C6.**
+**C12.**
 ```python
-best = max(marks, key=marks.get)
-print(best)    # Karim
+student = {}
+while True:
+    key = input('Enter key: ')
+    value = input('Enter value: ')
+    student[key] = value
+    ask = input('Enter more student info? (yes/no): ')
+    if ask == 'no':
+        break
+print('Student dictionary is:', student)
 ```
-
-**C7.** `45`
-
-**C8.** `{'a': 2}` (duplicate key এ শেষেরটা থাকে)
-
-**C9.** `{1: 1, 2: 4, 3: 9}`
 </details>
 
 ---
 
-## Part D — Sets
+## Part D — Sets (slide অনুযায়ী)
 
 **D1.** Output কী?
 ```python
@@ -248,25 +292,44 @@ s = {1, 2, 2, 3, 3, 3}
 print(len(s))
 ```
 
-**D2.** `A = {1,2,3,4}`, `B = {3,4,5}`। বের করো: `A|B`, `A&B`, `A-B`, `B-A`, `A^B`।
+**D2.** `A = {1,2,3,4}`, `B = {3,4,5}`। বের করো: `A|B`, `A&B`, `A-B`, `B-A`।
 
 **D3.** `type({})` আর `type(set())` কী?
 
-**D4.** কোনটা error দেবে — `remove(9)` নাকি `discard(9)` (যখন 9 নেই)?
+**D4.** `remove(9)` আর `discard(9)` — set এ 9 না থাকলে কোনটা error দেবে?
 
 **D5.** List এর duplicate সরাও: `[4, 1, 4, 2, 1]`, আর কয়টা unique বলো।
 
 **D6.** `s = {1,2,3}`, `print(s[0])` → কী হবে?
 
-**D7.** দুটো list এর common element বের করো: `[1,2,3,4]` আর `[3,4,5]`।
+**D7.** Output কী?
+```python
+s = {1, 2}
+s.add(3)
+s.add(2)
+s.update([5, 6])
+print(len(s))
+```
 
-**D8.** Class এর 30 জন ছাত্রের মধ্যে `python` set আর `java` set আছে। শুধু একটাতে (দুটোতে না) আছে এমন ছাত্র কিভাবে পাবে?
+**D8.** কোনটা error দেবে?
+(a) `{1, 2, (3, 4)}` (b) `{1, 2, [3, 4]}`
+
+**D9.** Output কী (True/False)?
+```python
+A = {"Mon", "Tue"}
+B = {"Mon", "Tue", "Wed"}
+print(A <= B)
+print(A >= B)
+print(B >= A)
+```
+
+**D10.** Class এ `python` ও `java` দুইটা set আছে। (ক) দুটোই শিখেছে কারা? (খ) মোট কয়জন আলাদা ছাত্র? (গ) শুধু python শিখেছে কারা?
 
 <details><summary>Answers</summary>
 
 **D1.** `3`
 
-**D2.** `{1,2,3,4,5}`, `{3,4}`, `{1,2}`, `{5}`, `{1,2,5}`
+**D2.** `{1,2,3,4,5}`, `{3,4}`, `{1,2}`, `{5}`
 
 **D3.** `<class 'dict'>` এবং `<class 'set'>`
 
@@ -280,12 +343,13 @@ print(u, len(u))     # {1, 2, 4} 3
 
 **D6.** `TypeError: 'set' object is not subscriptable` (index নেই)
 
-**D7.**
-```python
-print(set([1,2,3,4]) & set([3,4,5]))    # {3, 4}
-```
+**D7.** `5` (set হয় {1, 2, 3, 5, 6})
 
-**D8.** `python ^ java` (symmetric difference)
+**D8.** (b) — `TypeError: unhashable type: 'list'`। Tuple চলে।
+
+**D9.** `True`, `False`, `True`
+
+**D10.** (ক) `python & java` (খ) `len(python | java)` (গ) `python - java`
 </details>
 
 ---
@@ -580,7 +644,7 @@ except FileNotFoundError:
 
 ## Part I — Mixed / Challenge
 
-**I1.** একটা program লেখো যা user এর কাছ থেকে একটা বাক্য নিয়ে প্রতিটা শব্দ কয়বার আছে dictionary তে গুনবে (ভুল input এ crash করবে না)।
+**I1.** একটা program লেখো যা user এর কাছ থেকে একটা student এর তথ্য (key, value) নেবে এবং নেওয়া শেষ হলে dictionary টার সব key ও value `items()` দিয়ে print করবে।
 
 **I2.** `Student` class এ marks tuple হিসেবে রাখো (`(quiz, mid, final)`) এবং `total()` method লেখো।
 
@@ -592,14 +656,15 @@ except FileNotFoundError:
 
 **I1.**
 ```python
-try:
-    text = input("Sentence: ")
-    freq = {}
-    for w in text.lower().split():
-        freq[w] = freq.get(w, 0) + 1
-    print(freq)
-except Exception as e:
-    print("Error:", e)
+student = {}
+while True:
+    key = input("Key: ")
+    value = input("Value: ")
+    student[key] = value
+    if input("More? (yes/no): ") == "no":
+        break
+for k, v in student.items():
+    print(k, v)
 ```
 
 **I2.**

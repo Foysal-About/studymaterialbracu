@@ -1,118 +1,205 @@
 # 04 — Sets
 
-## Set কী?
+> 📌 **Scope:** শুধু sir এর slide (`Lecture_W_5_6_7_8_Sets`) যা যা আছে। এর বাইরে কিছু পড়ার দরকার নেই।
+> Slide এর ক্রম: Definition → Creating → Accessing → Adding → Removing → Union → Intersection → Difference → Compare
 
-Set হলো **unique জিনিসের থলে** — duplicate থাকে না, আর কোনো order/index নেই। গণিতের set এর মতোই (Venn diagram মনে করো)।
+## 1. Set কী? (Definition — descriptive এ আসতে পারে)
 
-```python
-s = {1, 2, 3, 3, 2}
-print(s)          # {1, 2, 3}   duplicate নিজে থেকে বাদ
+গণিতে set = জিনিসের একটা সংগ্রহ, **কোনো order নেই**। Python set ও তাই, সাথে তিনটা শর্ত:
 
-empty = set()     # ⚠️ খালি set এর জন্য set() — {} হলো খালি dict!
-type({})          # dict
-```
+1. **Duplicate থাকতে পারে না।**
+2. Set এর **element গুলো immutable** (বদলানো যায় না), কিন্তু **set টা নিজে mutable** (element যোগ/বিয়োগ করা যায়)।
+3. কোনো element এর **index নেই** — তাই **indexing বা slicing কাজ করে না**।
 
-বৈশিষ্ট্য:
-- **Unordered** — `s[0]` কাজ করে না (TypeError)।
-- **Unique** elements।
-- Set নিজে **mutable** (add/remove করা যায়), কিন্তু ভিতরের element **immutable** হতে হবে (list দেওয়া যায় না, tuple যায়)।
-- খুব দ্রুত `in` check।
+**উপমা:** Venn diagram এর বৃত্ত, বা "যারা আজ class এ এসেছে" তালিকা — একজন দুইবার এলেও একবারই গোনা হয়, আর কে আগে এল তা গুরুত্বপূর্ণ না।
 
-## List থেকে duplicate সরানো ⭐
+## 2. Creating a set
+
+দুইভাবে: `set([...])` function দিয়ে, অথবা `{ }` curly braces দিয়ে।
 
 ```python
-nums = [1, 2, 2, 3, 3, 3]
-unique = list(set(nums))
-print(unique)         # [1, 2, 3]  (order guarantee নেই)
-len(set(nums))        # 3 — কয়টা আলাদা মান
+Days = set(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+Months = {"Jan", "Feb", "Mar"}
+Dates = {21, 22, 17}
+
+print(Days)            # {'Thu', 'Wed', 'Mon', 'Sun', 'Sat', 'Fri', 'Tue'}  — order যেকোনো
+print(type(Days))      # <class 'set'>
+print(Months)          # {'Feb', 'Jan', 'Mar'}
+print(Dates)           # {17, 21, 22}
 ```
 
-## Add / Remove
+⚠️ **Set print করলে order আলাদা আসতে পারে** — এটা স্বাভাবিক, ভুল না।
+
+### কোন কোন element চলবে?
+
+- Integer, float, string, **tuple** → ✅ চলবে
+- **list, dictionary, set** (mutable) → ❌ চলবে না
 
 ```python
-s = {1, 2}
-s.add(3)            # {1, 2, 3}
-s.add(2)            # কিছু বদলায় না
-s.update([4, 5])    # একাধিক যোগ → {1,2,3,4,5}
-
-s.remove(5)         # না থাকলে KeyError ❌
-s.discard(99)       # না থাকলে error নেই ✅
-x = s.pop()         # যেকোনো একটা (random) মুছে দেয়
-s.clear()
+set2 = {1, 2, 3, ["Javatpoint", 4]}
+# TypeError: unhashable type: 'list'
 ```
 
-`remove` vs `discard` — exam এ নিশ্চিত প্রশ্ন।
-
-## Set Operations ⭐⭐ (Venn diagram)
+### ⭐ খালি set — ফাঁদ
 
 ```python
-A = {1, 2, 3, 4}
-B = {3, 4, 5, 6}
+set3 = {}          # ❌ এটা DICTIONARY
+print(type(set3))  # <class 'dict'>
+
+set4 = set()       # ✅ এটাই খালি set
+print(type(set4))  # <class 'set'>
 ```
 
-| Operation | Symbol | Method | Result | মানে |
-|---|---|---|---|---|
-| Union | `A \| B` | `A.union(B)` | {1,2,3,4,5,6} | দুইটার সব (একবার করে) |
-| Intersection | `A & B` | `A.intersection(B)` | {3,4} | দুইটাতেই আছে |
-| Difference | `A - B` | `A.difference(B)` | {1,2} | A তে আছে, B তে নেই |
-| Difference | `B - A` | | {5,6} | (ক্রম গুরুত্বপূর্ণ!) |
-| Symmetric diff | `A ^ B` | `A.symmetric_difference(B)` | {1,2,5,6} | যেকোনো একটাতে, দুইটাতে না |
-
-## Relationship check
+### Duplicate নিজে থেকে বাদ
 
 ```python
-{1, 2}.issubset({1, 2, 3})        # True   (ছোট ⊆ বড়)
-{1, 2, 3}.issuperset({1, 2})      # True
-{1, 2}.isdisjoint({3, 4})         # True   (কোনো common নেই)
-{1, 2} <= {1, 2, 3}               # True (subset)
+set5 = {1, 2, 4, 4, 5, 8, 9, 9, 10}
+print(set5)        # {1, 2, 4, 5, 8, 9, 10}
 ```
 
-## Membership আর Loop
+(এভাবেই list থেকে duplicate সরানো যায়: `set([1,1,2])` → `{1, 2}`)
+
+## 3. Accessing — আলাদা একটা value ধরা যায় না
+
+Index নেই, তাই `s[0]` কাজ করে না। শুধু **loop দিয়ে** সবগুলো পাওয়া যায়:
 
 ```python
-3 in A        # True
-for x in A:   # order unpredictable
-    print(x)
-sorted(A)     # [1,2,3,4] — sorted LIST দেয়
+Days = set(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+for d in Days:
+    print(d)         # সবগুলো print হয়, কিন্তু order আগে থেকে বলা যায় না
 ```
 
-## Set comprehension
+## 4. Adding items — `add()` আর `update()`
 
 ```python
-evens = {x for x in range(10) if x % 2 == 0}   # {0,2,4,6,8}
+Days = set(["Mon", "Tue", "Wed", "Thu"])
+
+Days.add("Sun")                 # একটা element যোগ
+print(Days)                     # {'Wed', 'Sun', 'Tue', 'Mon', 'Thu'}
+
+Days.update(["Sat", "Fri"])     # একসাথে অনেকগুলো (list দিয়ে)
+print(Days)                     # {'Wed', 'Sun', 'Fri', 'Tue', 'Mon', 'Thu', 'Sat'}
 ```
 
-## Real-life উদাহরণ (BBA মনে রাখার জন্য)
+| Method | কাজ |
+|---|---|
+| `add(x)` | **একটা** element যোগ |
+| `update([a, b])` | **একাধিক** element যোগ |
+
+আগে থেকে থাকলে আবার `add` করলে কিছু বদলায় না।
+
+## 5. Removing items — `discard()`, `remove()`, `pop()`, `clear()`
 
 ```python
-bought_online = {"Rahim", "Karim", "Sumi"}
-bought_store  = {"Karim", "Dina", "Sumi"}
+Days = set(["Mon", "Tue", "Wed", "Thu", "Sun", "Fri"])
 
-both       = bought_online & bought_store     # {'Karim','Sumi'}  — দুই চ্যানেলেই কিনেছে
-either     = bought_online | bought_store     # মোট unique customer
-only_online = bought_online - bought_store    # {'Rahim'}
-print(len(either))                            # 4
+Days.discard("Sun")     # "Sun" মোছো
+print(Days)             # {'Wed', 'Tue', 'Mon', 'Thu', 'Fri'}
+
+Days.remove("Fri")      # "Fri" মোছো
+print(Days)             # {'Wed', 'Tue', 'Mon', 'Thu'}
+
+Days.pop()              # যেকোনো একটা মুছে ফেলে (কোনটা তা জানা যায় না)
+print(Days)             # {'Tue', 'Mon', 'Thu'}  (একটা কমে গেল)
+
+Days.clear()            # সব মুছো
+print(Days)             # set()    ← খালি set এভাবে print হয়, {} না
 ```
 
-## Set vs List vs Tuple vs Dict
+| Method | কাজ | Element না থাকলে |
+|---|---|---|
+| `discard(x)` | x মোছে | **কিছু হয় না** ✅ |
+| `remove(x)` | x মোছে | **KeyError** ❌ |
+| `pop()` | একটা যেকোনো (random) মোছে | খালি set এ error |
+| `clear()` | সব মোছে | — |
 
-| | Set | List | Tuple |
-|---|---|---|---|
-| Duplicate | ❌ | ✅ | ✅ |
-| Order/Index | ❌ | ✅ | ✅ |
-| Mutable | ✅ | ✅ | ❌ |
-| Bracket | `{ }` | `[ ]` | `( )` |
+**`remove` vs `discard`** — exam এ আসার সম্ভাবনা বেশি।
+
+## 6. Set Operations (Venn diagram) ⭐⭐
+
+Slide এ এই ডেটা ব্যবহার হয়েছে:
+
+```python
+DaysA = set(["Mon", "Tue", "Wed"])
+DaysB = set(["Wed", "Thu", "Fri", "Sat", "Sun"])
+```
+
+```
+   DaysA              DaysB
+ ┌────────────┐    ┌──────────────┐
+ │ Mon  Tue ┌─┴────┴─┐ Thu Fri     │
+ │          │  Wed   │ Sat Sun     │
+ └──────────┴────────┴─────────────┘
+```
+
+### Union `|` — দুইটার সব (একবার করে)
+
+```python
+AllDays = DaysA | DaysB
+print(AllDays)     # {'Wed', 'Fri', 'Tue', 'Mon', 'Thu', 'Sun', 'Sat'}   (৭টা)
+```
+
+### Intersection `&` — দুইটাতেই আছে
+
+```python
+print(DaysA & DaysB)    # {'Wed'}
+```
+
+### Difference `-` — প্রথমটাতে আছে, দ্বিতীয়টাতে নেই
+
+```python
+print(DaysA - DaysB)    # {'Mon', 'Tue'}
+print(DaysB - DaysA)    # {'Thu', 'Fri', 'Sat', 'Sun'}   ← ক্রম বদলালে উত্তর বদলায়!
+```
+
+| Operation | Symbol | মানে |
+|---|---|---|
+| Union | `A \| B` | A অথবা B তে আছে |
+| Intersection | `A & B` | A এবং B দুটোতেই আছে |
+| Difference | `A - B` | A তে আছে কিন্তু B তে নেই |
+
+## 7. Compare Sets — subset / superset
+
+```python
+DaysA = set(["Mon", "Tue", "Wed"])
+DaysB = set(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+
+print(DaysA <= DaysB)    # True   — A, B এর subset (A এর সব element B তে আছে)
+print(DaysB >= DaysA)    # True   — B, A এর superset
+```
+
+| Symbol | মানে |
+|---|---|
+| `A <= B` | A, B এর **subset** (A ছোট/সমান) |
+| `A >= B` | A, B এর **superset** (A বড়/সমান) |
+
+## Real-life মনে রাখার উদাহরণ (BBA)
+
+```python
+online = {"Rahim", "Karim", "Sumi"}
+store  = {"Karim", "Dina", "Sumi"}
+
+print(online & store)    # {'Karim', 'Sumi'}   দুই চ্যানেলেই কিনেছে
+print(online | store)    # মোট unique customer (৪ জন)
+print(online - store)    # {'Rahim'}           শুধু online এ
+```
+
+## ❌ এই topic এ যা পড়ার দরকার নেই (slide এ নেই)
+
+Symmetric difference (`^`), `.union()` / `.intersection()` method নাম, `issubset()`, `isdisjoint()`, set comprehension — slide এ নেই, তাই বাদ।
 
 ## Common ভুল
 
-- `s = {}` লিখে set বানানো ভাবা (এটা dict)।
-- `s[0]` — TypeError।
-- Set এর ভিতরে list দেওয়া: `{[1,2]}` → TypeError: unhashable type। `{(1,2)}` চলে।
-- Print এর order নিয়ে নিশ্চয়তা ধরে নেওয়া।
-- `A - B` আর `B - A` আলাদা।
+- `s = {}` লিখে set ভাবা (এটা dict)।
+- `s[0]` → TypeError (index নেই)।
+- Set এ list দেওয়া → `TypeError: unhashable type: 'list'` (tuple চলে)।
+- `remove` এ element না থাকলে KeyError (`discard` এ হয় না)।
+- `A - B` আর `B - A` গুলিয়ে ফেলা।
 
 ## Exam Tips
 
-- দুইটা set দিয়ে union/intersection/difference output প্রশ্ন।
-- Duplicate সরানোর code।
-- `remove` vs `discard`, `{}` vs `set()`।
+- Definition: unordered, no duplicate, element immutable but set mutable, no index।
+- `{}` vs `set()`।
+- `remove` vs `discard`।
+- Union / Intersection / Difference এর output।
+- Subset / superset (`<=`, `>=`) এর True/False।

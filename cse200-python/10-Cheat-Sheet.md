@@ -22,30 +22,46 @@ def fact(n):
 ```
 
 ## Tuple
-- Immutable → `t[0]=1` = **TypeError**
-- Methods: `count()`, `index()` শুধু
-- `a, b = b, a` swap; `x, *rest = t`
-- Dict key হতে পারে
+- `( )`, বদলানো যায় না → `t[0]=1` = **TypeError**, `del t[0]` = **TypeError** (`del t` পুরোটা মোছা যায়)
+- একটা element: `(5,)` (কমা লাগবে)
+- Index: `0,1,2…` বাম থেকে, `-1,-2…` ডান থেকে; `t[a:b]` → b বাদ
+- `+` (জোড়া), `*` (repeat) → নতুন tuple, **id বদলায়**
+- `len`, `max`, `min`, `sum`, `in`, `for x in t`
+- `tuple([..])`, `tuple("abc")` → ('a','b','c')
+- বদলাতে: `list(t)` → বদলাও → `tuple(l)`
 
 ## Dictionary
 ```python
-d[k]            # KeyError যদি না থাকে
-d.get(k, 0)     # নিরাপদ
-d[k] = v        # add/update
-d.pop(k)  del d[k]
+d = {"k": "v", "year": 1964}      # key:value, ordered, changeable, no duplicate key
+d["k"]          # value; key না থাকলে KeyError
+d.get("k")      # value (না থাকলে None)
+d.keys()  d.values()  d.items()
 for k, v in d.items(): ...
-count[x] = count.get(x, 0) + 1     # frequency
+d["new"] = 1    # add;  d["k"] = 2 → update;  d.update({"k": 2})
+del d["k"]   d.pop("k")      # একটা মোছা
+d.clear()       # সব মোছা → {}      del d → পুরো dict শেষ (NameError)
+len(d)  str(d)  d.copy()  dict.fromkeys(keys, value)
 ```
+- Duplicate key → **শেষেরটা থাকে**
+- Key: string/number/**tuple** ✅, **list ❌** (TypeError: unhashable)
+- Value: যেকোনো কিছু
 
 ## Sets
+- Unordered, **no duplicate**, **no index**; element immutable, set নিজে mutable
+- `set([..])` বা `{1,2}`; **`{}` = dict**, **`set()` = খালি set**
+- Element: tuple ✅, list/dict/set ❌ (TypeError: unhashable)
+- Access শুধু `for x in s:`
+- যোগ: `add(x)` (একটা), `update([..])` (অনেক)
+- মোছা: `discard(x)` (না থাকলে error নেই), `remove(x)` (না থাকলে KeyError), `pop()` (random), `clear()`
+- খালি set print হয় `set()`
+
 | Op | Symbol |
 |---|---|
 | Union | `A \| B` |
 | Intersection | `A & B` |
-| Difference | `A - B` |
-| Symmetric diff | `A ^ B` |
-
-`add`, `update`, `remove` (error), `discard` (no error)। `{}` = dict, `set()` = খালি set। Index নেই।
+| Difference | `A - B` (ক্রম গুরুত্বপূর্ণ) |
+| Subset | `A <= B` |
+| Superset | `A >= B` |
 
 ## Exception
 ```python

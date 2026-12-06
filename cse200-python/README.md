@@ -4,6 +4,10 @@ BBA background থেকে এসেছে, programming এর basic নেই 
 
 > Source: Google Classroom announcement (Autumn-2026-CSE200, posted 21 Nov) — "CSE200 Final Exam Contents".
 
+## 📌 Scope নিয়ে একটা কথা
+
+**Tuple, Dictionary, Sets** — এই তিনটা note ঠিক sir এর দেওয়া slide (`Lecture_W_5_6_7_8_*`) অনুযায়ী লেখা। Slide এর বাইরের কিছু রাখা হয়নি, প্রতিটা note এ শেষে "যা পড়ার দরকার নেই" লিস্ট দেওয়া আছে। Practice question এর Part B, C, D ও একই scope এ।
+
 ## Exam Contents
 
 | # | Topic | Note |
