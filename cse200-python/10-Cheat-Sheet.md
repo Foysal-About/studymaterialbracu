@@ -1,0 +1,118 @@
+# 10 — Last-Day Cheat Sheet (CSE200 Python)
+
+## Data types এক নজরে
+
+| | Syntax | Order | Mutable | Duplicate | খালি বানাও |
+|---|---|---|---|---|---|
+| list | `[1,2]` | ✅ | ✅ | ✅ | `[]` |
+| tuple | `(1,2)` | ✅ | ❌ | ✅ | `()` |
+| set | `{1,2}` | ❌ | ✅ | ❌ | `set()` |
+| dict | `{"a":1}` | ✅ | ✅ | key ❌ | `{}` |
+
+একটা element এর tuple: `(5,)`
+
+## Recursion
+- **Base case** + **recursive case (ছোট input)**
+- Base case নেই → `RecursionError`
+- Print আগে = সোজা order, print পরে = উল্টো order
+```python
+def fact(n):
+    if n == 0: return 1
+    return n * fact(n-1)
+```
+
+## Tuple
+- Immutable → `t[0]=1` = **TypeError**
+- Methods: `count()`, `index()` শুধু
+- `a, b = b, a` swap; `x, *rest = t`
+- Dict key হতে পারে
+
+## Dictionary
+```python
+d[k]            # KeyError যদি না থাকে
+d.get(k, 0)     # নিরাপদ
+d[k] = v        # add/update
+d.pop(k)  del d[k]
+for k, v in d.items(): ...
+count[x] = count.get(x, 0) + 1     # frequency
+```
+
+## Sets
+| Op | Symbol |
+|---|---|
+| Union | `A \| B` |
+| Intersection | `A & B` |
+| Difference | `A - B` |
+| Symmetric diff | `A ^ B` |
+
+`add`, `update`, `remove` (error), `discard` (no error)। `{}` = dict, `set()` = খালি set। Index নেই।
+
+## Exception
+```python
+try:        # ঝুঁকিপূর্ণ code
+except ValueError:     # মিললে
+else:       # error না হলে
+finally:    # সবসময়
+raise ValueError("msg")
+```
+| Error | কারণ |
+|---|---|
+| ValueError | `int("abc")` |
+| TypeError | `"5"+5`, tuple বদলানো |
+| ZeroDivisionError | `/0` |
+| IndexError | index বাইরে |
+| KeyError | dict key নেই |
+| FileNotFoundError | file নেই |
+
+## Class / Object
+```python
+class Student:
+    count = 0                      # class variable
+    def __init__(self, name):      # constructor
+        self.name = name           # instance variable
+    def show(self):                # method (self লাগবেই)
+        print(self.name)
+
+class Grad(Student):               # inheritance
+    def __init__(self, name, t):
+        super().__init__(name)
+        self.t = t
+s = Student("A")
+```
+- Class = নকশা, Object = আসল জিনিস
+- `self` = বর্তমান object
+- Overriding = child এ একই নামের method
+
+## Files
+| Mode | কাজ |
+|---|---|
+| `r` | পড়া |
+| `w` | লেখা (পুরনো মুছে যায়!) |
+| `a` | শেষে যোগ |
+```python
+with open("f.txt") as f:
+    for line in f: print(line.strip())
+```
+`read()` সব, `readline()` এক লাইন, `readlines()` list। `write()` এ `\n` নিজে দাও।
+
+## PyGame
+```python
+pygame.init()
+screen = pygame.display.set_mode((600, 400))
+while running:
+    for e in pygame.event.get():
+        if e.type == pygame.QUIT: running = False
+    screen.fill((255,255,255))
+    pygame.draw.rect(screen, (255,0,0), (x,y,50,50))
+    pygame.display.flip()
+    clock.tick(60)
+pygame.quit()
+```
+(0,0) = বাম-উপর; নিচে গেলে y বাড়ে। Loop: Event → Update → Draw।
+
+## Exam এর আগে ৫টা জিনিস চেক করো
+1. `:` আর indentation ঠিক আছে?
+2. Function এ `return` আছে?
+3. `range(n)` এ n বাদ যায় — মনে আছে?
+4. Method এ `self` দিয়েছো?
+5. Recursion এ base case আছে?

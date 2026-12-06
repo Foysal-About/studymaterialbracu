@@ -39,3 +39,9 @@ Mid exam এর জন্য **Bangla + English** মিশিয়ে লে�
 | [quiz/02-Extra-Practice-Questions](quiz/02-Extra-Practice-Questions.md) | 15টা extra practice MCQ — ZeroR/OneR/CM/DT + Anomaly, Perceptron, Regression, Chi-square (hidden answers) |
 | [quiz/03-Moodle-Quiz2-Decision-Tree-Solutions](quiz/03-Moodle-Quiz2-Decision-Tree-Solutions.md) | Fall-2026 Quiz #2 (Decision Tree) এর 12টা প্রশ্নের step-by-step solution + exam patterns |
 | [quiz/04-Anomaly-Detection-and-Perceptron-QA](quiz/04-Anomaly-Detection-and-Perceptron-QA.md) | Anomaly Detection (4 marks) + Perceptron (4 marks): সব formula, 22টা short question, 10টা step-by-step math (Drive এর 15–15e আর Perceptron Tutorial থেকে) |
+
+## CSE200 — Python (Final Exam Package)
+
+BBA/non-CS student দের জন্য zero-basic থেকে শুরু করা Python package: Recursion, Tuple, Dictionary, Sets, Exception, Class/Object, Files, PyGame। Practice questions (answers সহ) আর cheat sheet আছে।
+
+👉 [cse200-python/README](cse200-python/README.md)
